@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#acdff2">
+<title>初见 · 海边照相馆</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='6' width='30' height='21' rx='5' fill='%23156369'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff4d7'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%232c8993'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio.css">
+<script defer src="copy.js"></script>
+<script defer src="journey-link.js"></script>
+<script defer src="assets/souvenirs.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="music.js"></script>
+<script defer src="postcard.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ico-camera" viewBox="0 0 32 28">
+  <path d="M5 6h4l2.6-3.4h8.8L23 6h4.2q2.7 0 2.7 3v13.2q0 3-3 3H5Q2 25 2 22V9q0-3 3-3Z"/>
+  <circle cx="16" cy="15.5" r="6.1"/><path d="M24.7 10.3h1M13 15.3a3.3 3.3 0 0 1 2.8-3"/>
+ </symbol>
+ <symbol id="ico-paw" viewBox="0 0 42 39">
+  <g fill="currentColor" stroke="none"><ellipse cx="6.2" cy="16.8" rx="4.4" ry="6.1" transform="rotate(-23 6 17)"/><ellipse cx="15.5" cy="8.2" rx="4.7" ry="6.5" transform="rotate(-9 15 8)"/><ellipse cx="27" cy="8.5" rx="4.6" ry="6.4" transform="rotate(11 27 9)"/><ellipse cx="36" cy="17" rx="4.3" ry="6" transform="rotate(24 36 17)"/>
+  <path d="M10.4 24c5.7-9.6 14.1-11.9 21.8 1 6.1 10.1-1.3 13.4-7.2 10.9-2.9-1.3-5.2-1.2-8.8.2-6.6 2.6-12.4-3-5.8-12.1Z"/></g>
+ </symbol>
+ <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"/></symbol>
+ <symbol id="ico-replay" viewBox="0 0 24 24"><path d="M4 10a8.25 8.25 0 1 1 1.75 7.54M4 4.2V10h5.75"/></symbol>
+ <symbol id="ico-spark" viewBox="0 0 24 24"><path d="M12 0C10 9 9 10 1 12c8 1 9 3 11 12 2-9 4-11 11-12C15 10 14 9 12 0Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></symbol>
+</svg>
+<main id="stage" data-scene="ready">
+ <div class="vista" aria-hidden="true">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="assets/coast-tall.webp"><img id="coast" alt="" src="assets/coast.webp" fetchpriority="high"></picture>
+  <div id="water"></div>
+ </div>
+ <nav>
+  <div id="nameplate"><svg aria-hidden="true"><use href="#ico-camera"/></svg><span data-text="studio"></span></div>
+  <button id="reset" type="button" hidden><svg><use href="#ico-replay"/></svg><span data-text="again"></span></button>
+ </nav>
+ <header id="intro" aria-live="polite" aria-atomic="true">
+  <div class="date"><i></i><span data-text="date"></span><i></i></div>
+  <div id="titleFrame">
+   <h1 id="title" data-text="title"></h1>
+   <svg class="heart" viewBox="0 0 64 55" aria-hidden="true"><path d="M23 46C-9 1 19-4 27 22 48-8 81 3 23 46Z"/><path d="M42 44q8-1 15-8"/></svg>
+   <svg class="splash" viewBox="0 0 56 43" aria-hidden="true"><path d="m35 34-25-8m32 0L25 5m22 33L7 40"/></svg>
+  </div>
+  <p id="line" data-text="intro"></p>
+ </header>
+ <div id="booth">
+  <div class="shadow"></div>
+  <button type="button" id="camera" aria-label="按下相机快门">
+   <img src="assets/instant.webp" width="1448" height="1086" draggable="false" alt="系着海星和珍珠的拍立得相机" fetchpriority="high">
+   <span class="lens"></span><span class="shutter"></span><span class="shine"></span>
+   <svg class="glint"><use href="#ico-spark"/></svg><svg class="glint tiny"><use href="#ico-spark"/></svg>
+  </button>
+ </div>
+ <div id="memory" hidden>
+  <button id="print" type="button" aria-label="摸摸照片右下角的小爪印">
+   <img id="photo" alt="初见那天的合照，右下角有一枚棕色爪印" width="648" height="1032" draggable="false">
+   <span class="emulsion"></span>
+   <span class="hotspot"><svg><use href="#ico-spark"/></svg></span>
+   <span class="tape"></span>
+  </button>
+ </div>
+ <div id="kept" hidden>
+  <div id="friend">
+   <button type="button" id="pet" title="摸摸小海豚" aria-label="摸摸小海豚"><img id="dolphin" alt="" draggable="false"></button>
+  </div>
+  <button id="ticket" type="button" aria-pressed="false">
+   <span class="flip">
+    <span class="side front">
+     <span class="ticketHead"><span data-text="promise"></span><b>01 <em>/ 11</em></b></span>
+     <span class="rail">
+      <span data-text="from"></span><i></i>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h14q4 0 4 5v13q0 4-4 4H9q-4 0-4-4V8q0-5 4-5ZM10 25l-4 5M22 25l4 5M8 28h16M6 8h20M5 16h22M16 9v7"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="22" cy="20.5" r="1.2"/></svg>
+      <i></i><span data-text="to"></span>
+     </span>
+     <span class="stampLine"><span data-text="strip"></span><span data-text="date"></span></span>
+     <span id="pearls" aria-label="十一颗珍珠，第一颗已点亮"></span>
+     <span class="turnNote"><svg><use href="#ico-replay"/></svg><span data-text="turn"></span></span>
+    </span>
+    <span class="side back" aria-hidden="true">
+     <span class="tracks"><svg><use href="#ico-paw"/></svg><i></i><svg><use href="#ico-paw"/></svg></span>
+     <strong data-text="hiddenTitle"></strong><span class="hiddenLine" data-text="hiddenLine"></span>
+     <span class="turnNote"><svg><use href="#ico-replay"/></svg><span data-text="back"></span></span>
+    </span>
+   </span>
+  </button>
+ </div>
+ <div id="effects" aria-hidden="true"></div>
+ <span id="flyingPearl" aria-hidden="true" hidden></span>
+ <span id="flash" aria-hidden="true"></span>
+ <footer>
+  <button id="take" class="primary action" type="button"><svg><use href="#ico-camera"/></svg><span data-text="take"></span></button>
+  <p id="waiting" role="status" data-text="developing" hidden></p>
+  <button id="paw" class="primary action" type="button" hidden><svg><use href="#ico-paw"/></svg><span data-text="touch"></span></button>
+  <button id="save" class="secondary action" type="button" hidden><svg><use href="#ico-download"/></svg><span data-text="save"></span></button>
+  <a id="travel" class="primary action" hidden><span data-text="next"></span><svg><use href="#ico-arrow"/></svg></a>
+ </footer>
+</main>
+<dialog id="album" aria-label="初见纪念卡">
+ <form method="dialog"><button autofocus title="关闭" aria-label="关闭">×</button></form>
+ <img id="art" alt="初见纪念卡">
+ <a id="download" class="action primary" download="初见_第一颗珍珠.png">下载纪念卡</a>
+ <p id="saveHint">也可以长按图片保存</p>
+</dialog>
+</body>
+</html>
