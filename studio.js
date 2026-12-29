@@ -15,13 +15,13 @@
  const wait=ms=>low.matches?Promise.resolve():new Promise(resolve=>setTimeout(resolve,ms));
  let busy=false,exported='',lastFocus=null;
  document.title=w.title+' · '+w.studio;
+ stage.style.setProperty('--title-fit',Math.max(5,81/Math.max(1,Array.from(w.title).length))+'vw');
  all('[data-text]').forEach(node=>node.textContent=w[node.dataset.text]);
  $('reset').setAttribute('aria-label',w.again);
  $('reset').title=w.again;
  $('camera').title=w.take;
  $('photo').src=window.firstPrint;
  $('dolphin').src=window.littleDolphin;
- if(window.firstJourney)$('travel').href=window.firstJourney;
  for(let i=0;i<11;i++)$('pearls').append(document.createElement('i'));
  const tall=matchMedia('(max-aspect-ratio:4/5)');
  function lighting(){
@@ -146,7 +146,7 @@
   hide('flyingPearl');$('ticket').classList.add('lit');
   sound('glint',{gain:.29});burst($('pearls').firstElementChild);
   show('save','reset');appear('save');
-  if(window.firstJourney){show('travel');appear('travel')}
+  show('travel');appear('travel');
   $('ticket').disabled=false;
   shot.setAttribute('aria-label','放大第一张拍立得');
   busy=false;focusIfKeys('ticket');
@@ -173,16 +173,16 @@
   t.querySelector('.back').setAttribute('aria-hidden',String(!back));
   if(play)sound('paper',{gain:.33,rate:back?1.15:.9});
  }
- function view(url,poster){
+ function view(url,poster,alt='第一张拍立得'){
   lastFocus=document.activeElement;
   $('album').classList.toggle('photoOnly',!poster);
-  $('art').src=url;$('art').alt=poster?'初见纪念卡':'第一张拍立得';
+  $('art').src=url;$('art').alt=poster?'初见纪念卡':alt;
   if(poster)$('download').href=url;
   $('album').showModal();
  }
  async function save(){
   if(busy)return;
-  $('save').disabled=true;
+  $('beachSave').disabled=$('save').disabled=true;
   try{
    if(!exported){
     await Promise.all([photo.decode(),$('dolphin').decode(),document.fonts.ready]);
@@ -191,7 +191,7 @@
    }
    sound('paper',{gain:.35});view(exported,true);
   }catch{window.alert('纪念卡暂时没有生成，请刷新后重新尝试。')}
-  finally{$('save').disabled=false}
+  finally{$('beachSave').disabled=$('save').disabled=false}
  }
  $('album').onclick=e=>{if(e.target===$('album'))$('album').close()};
  $('album').onclose=()=>lastFocus?.focus({preventScroll:true});
@@ -202,7 +202,10 @@
   if(stage.dataset.scene==='print')discover();
   else if(stage.dataset.scene==='ticket')view(photo.src,false);
  };
- $('save').onclick=save;
+ $('beachSave').onclick=$('save').onclick=save;
+ $('beachPhoto').querySelector('img').src=photo.src;
+ $('beachPhoto').onclick=()=>view(photo.src,false);
+ $('beachFriend').onclick=()=>{sound('chirp',{gain:.27});view($('beachFriend').querySelector('img').src,false,'小海豚')};
  $('ticket').onclick=()=>flip($('ticket').getAttribute('aria-pressed')!=='true');
  $('pet').onclick=()=>{
   if(busy)return;
@@ -210,9 +213,12 @@
   animate($('pet'),[{translate:'0 0'},{translate:'0 -23%',rotate:'-14deg',offset:.5},{translate:'0 0',rotate:'0deg'}],630);
  };
  $('reset').onclick=reset;
- $('travel').onclick=()=>sound('bubbles',{gain:.28});
  addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.repeat||e.metaKey||e.ctrlKey||e.altKey||$('album').open||busy)return;
+  if(!$('beach').hidden){
+   if(e.key==='Escape')$('backCamera').click();
+   return;
+  }
   if(e.key==='Escape'&&stage.dataset.scene!=='ready')reset();
   if((e.key==='Enter'||e.code==='Space')&&!e.target.closest('button,a')){
    e.preventDefault();

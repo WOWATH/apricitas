@@ -1,7 +1,7 @@
 (()=>{
  'use strict';
  const Audio=window.AudioContext||window.webkitAudioContext;
- const key='blue-letters-sound-v1';
+ const key='first-light-sound-v1';
  const assets=window.blueClips;
  const files=assets?Object.keys(assets):['swim','drop','pearl','paper','snap','bubbles','chirp','squeak','glint','tear'];
  const cache=new Map(),playing=new Set();

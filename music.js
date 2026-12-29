@@ -3,8 +3,8 @@
 
   const effects = document.getElementById('soundToggle');
   if (!effects || document.getElementById('musicToggle')) return;
-  const setting = 'blue-letters-music-v1';
-  const bookmark = 'blue-letters-music-time-v1';
+  const setting = 'first-light-music-v1';
+  const bookmark = 'first-light-music-time-v1';
   const level = .18;
   const audio = document.createElement('audio');
   audio.id = 'blueMusic';
